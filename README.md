@@ -14,7 +14,6 @@ Proyek visualisasi dan komparasi algoritma pencarian jalur terpendek (Breadth-Fi
 - `algorithms.py` : Implementasi algoritma pencarian (BFS, Dijkstra, A* Standar, A* Tie-Breaking), generator animasi visual, serta pengujian benchmark 30x.
 - `scenarios.py` : Pembangkit labirin DFS dengan seed tetap dan konfigurasi Skenario 1 sampai 6 sesuai Bab 3.2 Proposal.
 - `Tubes_PKA_A4_GoogleColab.ipynb` : Notebook Jupyter mandiri untuk Google Colab (visualisasi grid matplotlib, tabel pandas, dan ekspor grafik perbandingan).
-- `create_colab_notebook.py` : Skrip pembuat berkas notebook `.ipynb`.
 
 ## Menjalankan Program Pygame (Lokal)
 1. Di VS Code: Buka `main.py` lalu tekan tombol **Run (segitiga hijau)** di pojok kanan atas.
