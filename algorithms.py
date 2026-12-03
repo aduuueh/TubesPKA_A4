@@ -383,14 +383,44 @@ def solve_headless(algo_name, start, end):
     return found, expanded, path_len
 
 
-def run_benchmark_30x(grid, start, end):
-    """Menjalankan 4 algoritma masing-masing 30x dan mencatat rata-rata"""
+def _clear_search_visuals(grid, start, end):
+    """Membersihkan jejak pencarian sebelumnya tanpa menghapus dinding."""
+    for row in grid:
+        for spot in row:
+            if not spot.is_barrier() and spot is not start and spot is not end:
+                spot.reset()
+    if start:
+        start.make_start()
+    if end:
+        end.make_goal()
+
+
+_VISUAL_RUNNERS = {
+    'BFS': run_bfs,
+    'Dijkstra': run_dijkstra,
+    'A* Standar': run_astar_standard,
+    'A* Tie-Break': run_astar_tiebreak,
+}
+
+
+def run_benchmark_30x(grid, start, end, draw_fn=None, clock=None, speed=600):
+    """4 algoritma x 30x headless, dengan 1 demo visual per algoritma.
+
+    Demo visual dijalankan sekali di awal tiap algoritma agar proses pencarian
+    tetap terlihat, tetapi waktunya TIDAK dihitung ke rata-rata karena waktu
+    render Pygame mendominasi pengukuran.
+    """
     for row in grid:
         for spot in row:
             spot.update_neighbors(grid)
 
     results = {}
     for algo in ['BFS', 'Dijkstra', 'A* Standar', 'A* Tie-Break']:
+        # Demo visual 1x (di luar 30 repetisi yang diukur)
+        if draw_fn is not None and clock is not None:
+            _clear_search_visuals(grid, start, end)
+            _VISUAL_RUNNERS[algo](draw_fn, grid, start, end, clock, speed)
+
         times = []
         found, exp_cnt, plen = False, 0, 0
         for _ in range(30):

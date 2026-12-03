@@ -43,5 +43,5 @@ Program dapat dioperasikan penuh menggunakan **klik mouse pada panel kanan** ata
 
 - **Tombol Eksekusi:**
   - `Visualisasi (SPACE)` : Memulai pencarian animasi langkah demi langkah.
-  - `Benchmark 30x (B)` : Menjalankan pengujian 30x instan tanpa rendering, hasilnya langsung tersusun di tabel panel.
+  - `Benchmark 30x (B)` : Menjalankan 1x demo visual + 30x headless per algoritma, lalu menampilkan rata-rata waktu (tanpa render), node diekspansi, dan panjang jalur di tabel panel.
   - `Reset (C)` : Membersihkan rute visual / reset pencarian.

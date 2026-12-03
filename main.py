@@ -274,7 +274,7 @@ def draw_panel(win, font, font_bold, font_small, state, buttons):
     y += 5
 
     # 6. Tabel Benchmark 30x (Headless)
-    win.blit(font_bold.render("TABEL BENCHMARK (30x PENGULANGAN):", True, COLOR_TEXT_ACCENT), (x, y))
+    win.blit(font_bold.render("TABEL BENCHMARK (30x + 1x DEMO VISUAL):", True, COLOR_TEXT_ACCENT), (x, y))
     y += 16
 
     header_bm = f"{'Algoritma':<13} {'Status':<11} {'Rata-rata':<12} {'Node':<7} {'Jalur':<6}"
@@ -296,7 +296,7 @@ def draw_panel(win, font, font_bold, font_small, state, buttons):
     else:
         win.blit(font_small.render("Tekan [⚡ Benchmark 30x] untuk membandingkan", True, COLOR_TEXT_MUTED), (x, y))
         y += 14
-        win.blit(font_small.render("keempat algoritma secara instan tanpa jeda grafis.", True, COLOR_TEXT_MUTED), (x, y))
+        win.blit(font_small.render("(1x demo visual + 30x headless per algoritma)", True, COLOR_TEXT_MUTED), (x, y))
         y += 14
         y += 14  # spacer to keep heights consistent
         y += 14
@@ -482,7 +482,9 @@ def main():
             return
         state['status'] = 'BENCHMARKING...'
         render_all(win, grid, rows, cell_size, offset_x, offset_y, font, font_bold, font_small, state, buttons)
-        results = run_benchmark_30x(grid, start, end)
+        draw_callback = lambda: render_all(win, grid, rows, cell_size, offset_x, offset_y, font, font_bold, font_small, state, buttons)
+        # 1x demo visual per algoritma (tidak dihitung) + 30x headless untuk tabel
+        results = run_benchmark_30x(grid, start, end, draw_callback, clock, speed=600)
         state['benchmark'] = results
         state['status'] = 'BENCHMARK SELESAI'
 
